@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.ex.mapper.device.DeviceFrameRecordMapper">
+
+    <!-- 映射数据库字段与Java对象字段 -->
+    <resultMap id="deviceFrameRecordResultMap" type="org.ex.domain.device.DeviceFrameRecord">
+        <result property="id" column="id"/>
+        <result property="deviceNo" column="device_no"/>
+        <result property="frameIn" column="frame_in"/>
+        <result property="frameOut" column="frame_out"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <!-- 插入操作，只插入不为null的字段 -->
+    <insert id="insert" parameterType="org.ex.domain.device.DeviceFrameRecord">
+        INSERT INTO device_frame_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deviceNo != null">device_no,</if>
+            <if test="frameIn != null">frame_in,</if>
+            <if test="frameOut != null">frame_out,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="deviceNo != null">#{deviceNo},</if>
+            <if test="frameIn != null">#{frameIn},</if>
+            <if test="frameOut != null">#{frameOut},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <!-- 查询所有记录 -->
+    <select id="selectAll" resultMap="deviceFrameRecordResultMap">
+        SELECT id, device_no, frame_in, frame_out, create_time
+        FROM device_frame_record
+    </select>
+
+
+</mapper>

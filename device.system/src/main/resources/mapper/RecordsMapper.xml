@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.ex.mapper.device.RecordsMapper">
+
+    <!-- 基础结果映射 -->
+    <resultMap id="BaseResultMap" type="org.ex.domain.device.Records">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="device_no" property="deviceNo" jdbcType="INTEGER"/>
+        <result column="a_v1" property="aV1" jdbcType="INTEGER"/>
+        <result column="a_v2" property="aV2" jdbcType="INTEGER"/>
+        <result column="a_v3" property="aV3" jdbcType="INTEGER"/>
+        <result column="a_a1" property="aA1" jdbcType="INTEGER"/>
+        <result column="a_a2" property="aA2" jdbcType="INTEGER"/>
+        <result column="a_a3" property="aA3" jdbcType="INTEGER"/>
+        <result column="b_t1" property="bT1" jdbcType="DOUBLE"/>
+        <result column="b_t2" property="bT2" jdbcType="DOUBLE"/>
+        <result column="b_t3" property="bT3" jdbcType="DOUBLE"/>
+        <result column="b_t4" property="bT4" jdbcType="DOUBLE"/>
+        <result column="b_t5" property="bT5" jdbcType="DOUBLE"/>
+        <result column="b_t6" property="bT6" jdbcType="DOUBLE"/>
+        <result column="b_h1" property="bH1" jdbcType="DOUBLE"/>
+        <result column="b_h2" property="bH2" jdbcType="DOUBLE"/>
+        <result column="b_at1" property="bAt1" jdbcType="INTEGER"/>
+        <result column="b_at2" property="bAt2" jdbcType="INTEGER"/>
+        <result column="c_co" property="cCo" jdbcType="INTEGER"/>
+        <result column="c_ch4" property="cCh4" jdbcType="INTEGER"/>
+        <result column="c_o2" property="cO2" jdbcType="DOUBLE"/>
+        <result column="c_t" property="cT" jdbcType="DOUBLE"/>
+        <result column="c_h" property="cH" jdbcType="DOUBLE"/>
+
+        <result column="d_x" property="dX" jdbcType="INTEGER"/>
+        <result column="d_y" property="dY" jdbcType="INTEGER"/>
+        <result column="d_z" property="dZ" jdbcType="INTEGER"/>
+
+        <result column="d_x_value" property="dXValue" jdbcType="DOUBLE"/>
+        <result column="d_y_value" property="dYValue" jdbcType="DOUBLE"/>
+        <result column="d_z_value" property="dZValue" jdbcType="DOUBLE"/>
+
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="frame" property="frame" jdbcType="LONGVARCHAR"/>
+    </resultMap>
+
+    <!-- 基础列名 -->
+    <sql id="Base_Column_List">
+        id, device_no, a_v1, a_v2, a_v3, a_a1, a_a2, a_a3,
+        b_t1, b_t2, b_t3, b_t4, b_t5, b_t6, b_h1, b_h2,
+        b_at1, b_at2, c_co, c_ch4, c_o2, c_t, c_h,d_x,d_x_value,d_y,d_y_value,d_z,d_z_value, create_time, frame
+    </sql>
+
+    <!-- 新增记录 -->
+    <insert id="insert" parameterType="org.ex.domain.device.Records" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO records
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deviceNo != null">device_no,</if>
+            <if test="aV1 != null">a_v1,</if>
+            <if test="aV2 != null">a_v2,</if>
+            <if test="aV3 != null">a_v3,</if>
+            <if test="aA1 != null">a_a1,</if>
+            <if test="aA2 != null">a_a2,</if>
+            <if test="aA3 != null">a_a3,</if>
+            <if test="bT1 != null">b_t1,</if>
+            <if test="bT2 != null">b_t2,</if>
+            <if test="bT3 != null">b_t3,</if>
+            <if test="bT4 != null">b_t4,</if>
+            <if test="bT5 != null">b_t5,</if>
+            <if test="bT6 != null">b_t6,</if>
+            <if test="bH1 != null">b_h1,</if>
+            <if test="bH2 != null">b_h2,</if>
+            <if test="bAt1 != null">b_at1,</if>
+            <if test="bAt2 != null">b_at2,</if>
+            <if test="cCo != null">c_co,</if>
+            <if test="cCh4 != null">c_ch4,</if>
+            <if test="cO2 != null">c_o2,</if>
+            <if test="cT != null">c_t,</if>
+            <if test="cH != null">c_h,</if>
+
+            <if test="dX != null">d_x,</if>
+            <if test="dY != null">d_y,</if>
+            <if test="dZ != null">d_z,</if>
+            <if test="dXValue != null">d_x_value,</if>
+            <if test="dYValue != null">d_y_value,</if>
+            <if test="dZValue != null">d_z_value,</if>
+
+            <if test="frame != null">frame,</if>
+            create_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="deviceNo != null">#{deviceNo},</if>
+            <if test="aV1 != null">#{aV1},</if>
+            <if test="aV2 != null">#{aV2},</if>
+            <if test="aV3 != null">#{aV3},</if>
+            <if test="aA1 != null">#{aA1},</if>
+            <if test="aA2 != null">#{aA2},</if>
+            <if test="aA3 != null">#{aA3},</if>
+            <if test="bT1 != null">#{bT1},</if>
+            <if test="bT2 != null">#{bT2},</if>
+            <if test="bT3 != null">#{bT3},</if>
+            <if test="bT4 != null">#{bT4},</if>
+            <if test="bT5 != null">#{bT5},</if>
+            <if test="bT6 != null">#{bT6},</if>
+            <if test="bH1 != null">#{bH1},</if>
+            <if test="bH2 != null">#{bH2},</if>
+            <if test="bAt1 != null">#{bAt1},</if>
+            <if test="bAt2 != null">#{bAt2},</if>
+            <if test="cCo != null">#{cCo},</if>
+            <if test="cCh4 != null">#{cCh4},</if>
+            <if test="cO2 != null">#{cO2},</if>
+            <if test="cT != null">#{cT},</if>
+            <if test="cH != null">#{cH},</if>
+
+            <if test="dX != null">#{dX},</if>
+            <if test="dY != null">#{dY},</if>
+            <if test="dZ != null">#{dZ},</if>
+            <if test="dXValue != null">#{dXValue},</if>
+            <if test="dYValue != null">#{dYValue},</if>
+            <if test="dZValue != null">#{dZValue},</if>
+
+            <if test="frame != null">#{frame},</if>
+            sysdate()
+        </trim>
+    </insert>
+
+    <!-- 批量新增 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO records (
+        device_no, a_v1, a_v2, a_v3, a_a1, a_a2, a_a3,
+        b_t1, b_t2, b_t3, b_t4, b_t5, b_t6, b_h1, b_h2,
+        b_at1, b_at2, c_co, c_ch4, c_o2, c_t, c_h, create_time, frame
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.deviceNo}, #{item.aV1}, #{item.aV2}, #{item.aV3}, #{item.aA1}, #{item.aA2}, #{item.aA3},
+            #{item.bT1}, #{item.bT2}, #{item.bT3}, #{item.bT4}, #{item.bT5}, #{item.bT6}, #{item.bH1}, #{item.bH2},
+            #{item.bAt1}, #{item.bAt2}, #{item.cCo}, #{item.cCh4}, #{item.cO2}, #{item.cT}, #{item.cH},
+            #{item.createTime}, #{item.frame}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 根据ID删除 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM records WHERE id = #{id}
+    </delete>
+
+    <!-- 根据条件删除 -->
+    <delete id="deleteByCondition" parameterType="org.ex.domain.device.Records">
+        DELETE FROM records
+        <where>
+            <if test="deviceNo != null">AND device_no = #{deviceNo}</if>
+            <if test="aV1 != null">AND a_v1 = #{aV1}</if>
+            <if test="aV2 != null">AND a_v2 = #{aV2}</if>
+            <if test="aV3 != null">AND a_v3 = #{aV3}</if>
+            <if test="aA1 != null">AND a_a1 = #{aA1}</if>
+            <if test="aA2 != null">AND a_a2 = #{aA2}</if>
+            <if test="aA3 != null">AND a_a3 = #{aA3}</if>
+            <if test="bT1 != null">AND b_t1 = #{bT1}</if>
+            <if test="bT2 != null">AND b_t2 = #{bT2}</if>
+            <if test="bT3 != null">AND b_t3 = #{bT3}</if>
+            <if test="bT4 != null">AND b_t4 = #{bT4}</if>
+            <if test="bT5 != null">AND b_t5 = #{bT5}</if>
+            <if test="bT6 != null">AND b_t6 = #{bT6}</if>
+            <if test="bH1 != null">AND b_h1 = #{bH1}</if>
+            <if test="bH2 != null">AND b_h2 = #{bH2}</if>
+            <if test="bAt1 != null">AND b_at1 = #{bAt1}</if>
+            <if test="bAt2 != null">AND b_at2 = #{bAt2}</if>
+            <if test="cCo != null">AND c_co = #{cCo}</if>
+            <if test="cCh4 != null">AND c_ch4 = #{cCh4}</if>
+            <if test="cO2 != null">AND c_o2 = #{cO2}</if>
+            <if test="cT != null">AND c_t = #{cT}</if>
+            <if test="cH != null">AND c_h = #{cH}</if>
+            <if test="createTime != null">AND create_time = #{createTime}</if>
+            <if test="frame != null">AND frame = #{frame}</if>
+        </where>
+    </delete>
+
+    <!-- 根据设备编号删除 -->
+    <delete id="deleteByDeviceNo" parameterType="java.lang.Integer">
+        DELETE FROM records WHERE device_no = #{deviceNo}
+    </delete>
+
+    <!-- 根据创建时间范围删除 -->
+    <delete id="deleteByCreateTimeRange">
+        DELETE FROM records
+        WHERE create_time BETWEEN #{startTime} AND #{endTime}
+    </delete>
+
+    <!-- 查询前 200 条记录，按照时间降序排列 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        ORDER BY create_time DESC
+        LIMIT 200
+    </select>
+
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据条件查询 -->
+    <select id="selectByCondition" parameterType="org.ex.domain.device.Records" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        <where>
+            <if test="deviceNo != null">AND device_no = #{deviceNo}</if>
+            <if test="aV1 != null">AND a_v1 = #{aV1}</if>
+            <if test="aV2 != null">AND a_v2 = #{aV2}</if>
+            <if test="aV3 != null">AND a_v3 = #{aV3}</if>
+            <if test="aA1 != null">AND a_a1 = #{aA1}</if>
+            <if test="aA2 != null">AND a_a2 = #{aA2}</if>
+            <if test="aA3 != null">AND a_a3 = #{aA3}</if>
+            <if test="bT1 != null">AND b_t1 = #{bT1}</if>
+            <if test="bT2 != null">AND b_t2 = #{bT2}</if>
+            <if test="bT3 != null">AND b_t3 = #{bT3}</if>
+            <if test="bT4 != null">AND b_t4 = #{bT4}</if>
+            <if test="bT5 != null">AND b_t5 = #{bT5}</if>
+            <if test="bT6 != null">AND b_t6 = #{bT6}</if>
+            <if test="bH1 != null">AND b_h1 = #{bH1}</if>
+            <if test="bH2 != null">AND b_h2 = #{bH2}</if>
+            <if test="bAt1 != null">AND b_at1 = #{bAt1}</if>
+            <if test="bAt2 != null">AND b_at2 = #{bAt2}</if>
+            <if test="cCo != null">AND c_co = #{cCo}</if>
+            <if test="cCh4 != null">AND c_ch4 = #{cCh4}</if>
+            <if test="cO2 != null">AND c_o2 = #{cO2}</if>
+            <if test="cT != null">AND c_t = #{cT}</if>
+            <if test="cH != null">AND c_h = #{cH}</if>
+            <if test="createTime != null">AND create_time = #{createTime}</if>
+            <if test="frame != null">AND frame = #{frame}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据设备编号查询 -->
+    <select id="selectByDeviceNo" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        WHERE device_no = #{deviceNo}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据创建时间范围查询 -->
+    <select id="selectByCreateTimeRange" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        WHERE create_time BETWEEN #{startTime} AND #{endTime}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 分页查询 -->
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM records
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计总数 -->
+    <select id="countTotal" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM records
+    </select>
+
+    <!-- 根据条件统计 -->
+    <select id="countByCondition" parameterType="org.ex.domain.device.Records" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM records
+        <where>
+            <if test="deviceNo != null">AND device_no = #{deviceNo}</if>
+            <if test="aV1 != null">AND a_v1 = #{aV1}</if>
+            <if test="aV2 != null">AND a_v2 = #{aV2}</if>
+            <if test="aV3 != null">AND a_v3 = #{aV3}</if>
+            <if test="aA1 != null">AND a_a1 = #{aA1}</if>
+            <if test="aA2 != null">AND a_a2 = #{aA2}</if>
+            <if test="aA3 != null">AND a_a3 = #{aA3}</if>
+            <if test="bT1 != null">AND b_t1 = #{bT1}</if>
+            <if test="bT2 != null">AND b_t2 = #{bT2}</if>
+            <if test="bT3 != null">AND b_t3 = #{bT3}</if>
+            <if test="bT4 != null">AND b_t4 = #{bT4}</if>
+            <if test="bT5 != null">AND b_t5 = #{bT5}</if>
+            <if test="bT6 != null">AND b_t6 = #{bT6}</if>
+            <if test="bH1 != null">AND b_h1 = #{bH1}</if>
+            <if test="bH2 != null">AND b_h2 = #{bH2}</if>
+            <if test="bAt1 != null">AND b_at1 = #{bAt1}</if>
+            <if test="bAt2 != null">AND b_at2 = #{bAt2}</if>
+            <if test="cCo != null">AND c_co = #{cCo}</if>
+            <if test="cCh4 != null">AND c_ch4 = #{cCh4}</if>
+            <if test="cO2 != null">AND c_o2 = #{cO2}</if>
+            <if test="cT != null">AND c_t = #{cT}</if>
+            <if test="cH != null">AND c_h = #{cH}</if>
+            <if test="createTime != null">AND create_time = #{createTime}</if>
+            <if test="frame != null">AND frame = #{frame}</if>
+        </where>
+    </select>
+
+</mapper>

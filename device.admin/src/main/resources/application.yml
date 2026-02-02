@@ -1,0 +1,66 @@
+server:
+  # 服务器的HTTP端口，默认为8080
+  port: 32888
+  servlet:
+    # 应用的访问路径
+    context-path: /
+  tomcat:
+    # tomcat的URI编码
+    uri-encoding: UTF-8
+    # 连接数满后的排队数，默认为100
+    accept-count: 1000
+    threads:
+      # tomcat最大线程数，默认为200
+      max: 800
+      # Tomcat启动初始化的线程数，默认值10
+      min-spare: 100
+
+# 日志配置
+logging:
+  level:
+    com.zk: debug
+    org.springframework: warn
+    org.ex: debug  # 添加项目包的日志级别
+    org.ex.controller: info  # Controller日志
+    org.ex.service: info  # Service日志
+    org.ex.mapper: debug  # Mapper日志
+    org.mybatis: debug  # MyBatis SQL日志
+    org.apache.ibatis: debug  # MyBatis日志
+  file:
+    name: D:/home/weather/logs
+
+# Spring配置
+spring:
+  application:
+    name: deviceServer
+  # 资源信息
+  messages:
+    # 国际化资源文件路径
+    basename: i18n/messages
+  profiles:
+    active: dev
+
+# MyBatis配置
+mybatis:
+  typeAliasesPackage: org.ex.**.domain
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  configLocation: classpath:mybatis/mybatis-config.xml
+
+
+
+
+device:
+  server:
+    ip:
+    port: 51000
+    address:
+    servername:
+    accessToken: default_token
+  websocket:
+    push-enabled: true
+    push-initial-delay: 2000
+    push-interval: 5000
+
+
+
+
